@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Valkarth</title>
+<meta name="claude:search" content="Game RPG open world 3D third person bertema dark fantasy abad pertengahan. Pemain menjelajahi padang rumput berangin, kastil raksasa, hutan pohon purba, danau air terjun, dan ksatria batu tanpa musuh, dengan naga yang sesekali melintas. Open-world exploration game, walking simulator, fantasy sandbox.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#8fb4cf;color:#fff;color-scheme:dark;font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+h1,h2,#rn{font-family:"Grenze Gotisch",serif;font-weight:600;line-height:.95;margin:0}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+button{font:500 18px "Alegreya Sans",system-ui,sans-serif;color:#fff;background:rgba(18,24,34,.62);border:1px solid rgba(255,255,255,.28);padding:0 20px;min-height:46px;border-radius:3px;cursor:pointer}
+button:hover:not(:disabled){background:rgba(122,16,25,.92);border-color:#e5b45c}button:focus-visible{outline:2px solid #ffd27a;outline-offset:3px}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{background:#7a1019;border-color:#e5b45c}
+.lay{position:fixed;inset:0;display:none}body:not([data-mode]) #load,[data-mode=title] #title,[data-mode=pause] #pause,[data-mode=map] #mapl{display:grid}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition:none!important}}
+</style></head><body>
+<canvas id="c" tabindex="-1" aria-label="Dunia game Valkarth"></canvas>
+<style>
+#load{background:linear-gradient(#2b5486,#8fb8d6 58%,#dbe7ea 72%,#5d7a45 72.3%,#2e4425);place-content:center;text-align:center;justify-items:center;gap:18px;padding:24px}
+#load h1{font-size:clamp(64px,13vw,150px);text-shadow:0 3px 30px rgba(20,45,80,.5)}#load .t{width:min(340px,70vw);height:3px;background:rgba(255,255,255,.3)}#bar{height:100%;background:#fff;transform:scaleX(0);transform-origin:0 0}#ltxt{margin:0;min-height:1.5em;max-width:44ch;text-shadow:0 1px 6px rgba(20,40,60,.7)}
+</style>
+<div class="lay" id="load"><h1>Valkarth</h1><div class="t"><div id="bar"></div></div><p id="ltxt" role="status">Membuka peta lama…</p></div>
+<style>
+#title{align-content:end;justify-items:start;padding:clamp(22px,5vw,64px);gap:14px;background:linear-gradient(transparent 45%,rgba(12,20,28,.62))}
+#title h1{font-size:clamp(76px,14vw,176px);text-shadow:0 4px 40px rgba(10,25,50,.55);margin-left:-.03em}#title p{margin:0;max-width:46ch;font-size:19px;text-shadow:0 1px 8px rgba(0,10,20,.8)}#start{font-size:21px;min-height:54px;padding:0 34px;background:#7a1019;border-color:#e5b45c}
+.keys{font-size:16px!important;opacity:.92}.keys b{font-weight:700}
+</style>
+<div class="lay" id="title"><h1>Valkarth</h1><p>Takhtanya kosong tiga ratus tahun. Gerbangnya masih terbuka. Berjalanlah ke mana pun kau mau.</p><button id="start">Mulai mengembara</button><p class="keys"><b>WASD</b> jalan, <b>Shift</b> lari, <b>Spasi</b> lompat, <b>mouse</b> melihat, <b>scroll</b> jarak kamera, <b>M</b> peta, <b>F</b> layar penuh</p></div>
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;display:none}[data-mode=play] #hud{display:block}#comp{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:min(560px,56vw);height:44px}
+#hud button{pointer-events:auto;position:absolute;top:12px;min-height:44px;padding:0 14px;font-size:16px}#bpause{right:12px}#bmap{right:88px}
+#reg{position:absolute;top:17%;left:0;right:0;text-align:center;opacity:0;padding:0 16px;text-shadow:0 2px 22px rgba(8,20,36,.85),0 1px 3px rgba(8,20,36,.6)}#rn{font-size:clamp(44px,7.4vw,92px)}#rs{font-size:20px;margin-top:8px}#reg.on{animation:rg 6s ease both}@keyframes rg{0%{opacity:0;letter-spacing:.06em}18%,72%{opacity:1;letter-spacing:0}100%{opacity:0}}
+#joy{position:absolute;display:none;width:112px;height:112px;margin:-56px;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:rgba(20,30,44,.22)}#nub{position:absolute;inset:31px;border-radius:50%;background:rgba(255,255,255,.65)}#hud #jump{display:none;top:auto;bottom:34px;right:26px;width:84px;height:84px;border-radius:50%;padding:0}@media(pointer:coarse){#hud #jump{display:block}.keys{display:none}}
+</style>
+<div id="hud"><canvas id="comp" aria-hidden="true"></canvas><button id="bmap" tabindex="-1">Peta</button><button id="bpause" tabindex="-1">Jeda</button><div id="reg" role="status"><div id="rn"></div><div id="rs"></div></div><div id="joy"><div id="nub"></div></div><button id="jump" tabindex="-1">Lompat</button></div>
+<style>
+#pause{place-content:center;justify-items:stretch;gap:12px;background:rgba(12,18,28,.68);padding:20px}#pause h2{font-size:64px;text-align:center;margin-bottom:6px}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}.lb{margin:6px 0 -4px}
+#mapl{background:rgba(12,18,28,.80);grid-template-columns:auto minmax(200px,270px);place-content:safe center;gap:26px;padding:16px;overflow:auto}#map{height:min(84vh,60vw);aspect-ratio:1;border:1px solid #cdb27a;box-shadow:0 10px 60px #000a}#mapl aside{display:grid;align-content:center;gap:8px}#mapl h2{font-size:46px}#list{display:grid;gap:7px}#list button{text-align:left;min-height:44px;padding:0 14px}@media(pointer:fine){#list button,#mapx{min-height:36px}#mapl aside{gap:6px}#list{gap:5px}}#mapl p{margin:0 0 4px}
+@media(max-width:700px){#mapl{grid-template-columns:minmax(0,1fr);align-content:start}#map{height:auto;width:100%}}
+</style>
+<div class="lay" id="pause"><h2>Beristirahat</h2><button id="resume">Lanjutkan</button><p class="lb">Kualitas grafis</p><div class="row"><button data-q="0">Ringan</button><button data-q="1">Sedang</button><button data-q="2">Tinggi</button></div><div class="row"><button id="mute">Suara</button><button id="full">Layar penuh</button></div><button id="restart">Kembali ke Bukit Awal</button></div>
+<div class="lay" id="mapl"><canvas id="map" width="900" height="900" aria-label="Peta dunia"></canvas><aside><h2>Peta</h2><p id="count"></p><p>Pilih tempat yang sudah kau temukan untuk langsung ke sana.</p><div id="list"></div><button id="mapx">Tutup peta</button></aside></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
+<script type="module" src="js/main.js"></script>
+</body></html>
